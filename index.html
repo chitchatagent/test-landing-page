@@ -35,6 +35,30 @@
   <div class="card">
     <h1>🚀 GitHub + Vercel is working</h1>
     <p>Pushed via SSH, deployed via Vercel.</p>
+    <p id="supabase-status" style="margin-top: 1rem; font-size: 0.9rem;">Checking Supabase…</p>
   </div>
+  <script>
+    const SUPABASE_URL = "https://fpkerpzdywxkdaobuvyk.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_jfasvzI2pj_wZnwVEH_78w_bVDBje1X";
+
+    fetch(`${SUPABASE_URL}/rest/v1/health_check?select=message,created_at&order=created_at.desc&limit=1`, {
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((rows) => {
+        const el = document.getElementById("supabase-status");
+        if (Array.isArray(rows) && rows.length > 0) {
+          el.textContent = `🟢 ${rows[0].message}`;
+        } else {
+          el.textContent = "🔴 Supabase reachable, but no rows found.";
+        }
+      })
+      .catch(() => {
+        document.getElementById("supabase-status").textContent = "🔴 Could not reach Supabase.";
+      });
+  </script>
 </body>
 </html>
